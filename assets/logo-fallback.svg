@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ALPHA SHOP — ледяной автомат">
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.32" stop-color="#e9f7ff"/>
+      <stop offset="0.62" stop-color="#b3d8f1"/>
+      <stop offset="1" stop-color="#5c8db3"/>
+    </linearGradient>
+    <linearGradient id="ice-spike" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#8dc2e4"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a68"/>
+      <stop offset="0.5" stop-color="#ff2334" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#ff5a68"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9fd6ff" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#7fb8e6" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#7fb8e6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="rifle-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.6"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#8fd0ff" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <circle cx="256" cy="256" r="196" fill="url(#core)"/>
+
+  <g fill="none">
+    <circle cx="256" cy="256" r="241" stroke="url(#ring)" stroke-width="1.5" opacity="0.6"/>
+    <circle cx="256" cy="256" r="228" stroke="#ffffff" stroke-opacity="0.24"/>
+    <circle cx="256" cy="256" r="212" stroke="#ffffff" stroke-opacity="0.48" stroke-width="12" stroke-dasharray="1.6 8.4"/>
+    <circle cx="256" cy="256" r="196" stroke="#ff2334" stroke-opacity="0.34"/>
+    <circle cx="256" cy="256" r="190" stroke="#ffffff" stroke-opacity="0.06"/>
+  </g>
+
+  <g transform="translate(256 256) rotate(-32) translate(-140 -60) scale(1.1)" filter="url(#rifle-shadow)"
+     fill="url(#ice)" stroke="#eaf8ff" stroke-opacity="0.7" stroke-width="1.4" stroke-linejoin="round">
+
+    <!-- приклад -->
+    <path d="M2 34 C12 31 22 31 30 34 L62 40 L62 64 L22 70 C12 70 5 64 3 56 Z"/>
+    <path d="M12 42 L48 47" fill="none" stroke="#5d8db0" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <!-- ствольная коробка -->
+    <rect x="58" y="40" width="94" height="26" rx="2"/>
+    <path d="M64 34 H140 L148 40 H64 Z"/>
+    <rect x="144" y="29" width="11" height="11" rx="1.5"/>
+
+    <!-- газовая трубка -->
+    <rect x="154" y="38" width="70" height="8" rx="3"/>
+
+    <!-- цевьё -->
+    <rect x="157" y="45" width="53" height="20" rx="3"/>
+    <g stroke="#4f7fa3" stroke-opacity="0.5" stroke-width="1.2" fill="none">
+      <path d="M167 47 V63"/>
+      <path d="M175 47 V63"/>
+      <path d="M183 47 V63"/>
+      <path d="M191 47 V63"/>
+      <path d="M199 47 V63"/>
+    </g>
+
+    <!-- ствол и мушка -->
+    <rect x="208" y="48" width="62" height="8" rx="2"/>
+    <rect x="256" y="35" width="12" height="24" rx="2"/>
+    <rect x="260" y="21" width="4" height="15" rx="2"/>
+    <rect x="268" y="46" width="17" height="12" rx="2"/>
+    <path d="M272 48 V56 M277 48 V56 M282 48 V56" stroke="#4f7fa3" stroke-opacity="0.5" stroke-width="1.2"/>
+
+    <!-- магазин -->
+    <path d="M96 66 C94 82 96 97 102 109 L127 106 C133 92 133 78 129 66 Z"/>
+    <g stroke="#4f7fa3" stroke-opacity="0.45" stroke-width="1.2" fill="none">
+      <path d="M104 76 C104 88 104 96 106 104"/>
+      <path d="M113 76 C113 88 113 96 114 104"/>
+      <path d="M122 76 C122 86 122 94 122 102"/>
+    </g>
+
+    <!-- рукоять и спуск -->
+    <path d="M132 66 L151 66 L145 100 C143 107 136 109 130 106 L126 100 Z"/>
+    <path d="M135 66 C135 80 141 84 151 84 H159" fill="none" stroke-width="3"/>
+    <path d="M148 66 L144 77" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- ледяные шипы -->
+    <g fill="url(#ice-spike)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1">
+      <path d="M26 34 L19 15 L35 32 Z"/>
+      <path d="M42 67 L37 83 L51 68 Z"/>
+      <path d="M112 40 L107 21 L119 40 Z"/>
+      <path d="M176 45 L171 28 L183 45 Z"/>
+      <path d="M188 64 L192 82 L197 64 Z"/>
+      <path d="M214 48 L210 29 L221 48 Z"/>
+      <path d="M233 48 L229 25 L239 48 Z"/>
+      <path d="M251 48 L247 31 L257 48 Z"/>
+      <path d="M274 46 L271 31 L281 46 Z"/>
+      <path d="M108 105 L103 123 L115 107 Z"/>
+      <path d="M134 102 L129 120 L141 104 Z"/>
+      <path d="M64 62 L67 76 L73 63 Z"/>
+    </g>
+
+    <!-- морозные трещины -->
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1">
+      <path d="M80 44 L96 57 L91 63"/>
+      <path d="M119 50 L128 61 L124 68"/>
+      <path d="M162 50 L172 58"/>
+      <path d="M216 50 L227 56"/>
+      <path d="M242 51 L252 55"/>
+      <path d="M30 48 L42 56 L38 62"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#dff3ff" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round">
+    <path d="M74 110 v20 M64 120 h20 M67 113 l14 14 M81 113 l-14 14"/>
+    <path d="M438 122 v18 M429 131 h18 M432 125 l12 12 M444 125 l-12 12"/>
+    <path d="M66 392 v18 M57 401 h18 M60 395 l12 12 M72 395 l-12 12"/>
+    <path d="M436 384 v20 M426 394 h20 M429 387 l14 14 M443 387 l-14 14"/>
+  </g>
+</svg>

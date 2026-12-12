@@ -1,0 +1,15 @@
+{
+  "name": "alpha-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ALPHA SHOP 266DEV: minify HTML/CSS and obfuscate JS",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "fs-extra": "^11.2.0",
+    "html-minifier-terser": "^7.2.0",
+    "javascript-obfuscator": "^4.1.1"
+  }
+}
