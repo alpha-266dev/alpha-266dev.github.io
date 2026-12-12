@@ -74,15 +74,16 @@ Discord. Кнопка в оформлении собирает заявку (н�
 ## Сборка и обфускация
 
 В корне лежит `build.js`: он минифицирует HTML и CSS, обфусцирует JS
-и складывает готовый сайт в `dist/`.
+и складывает готовый сайт в `docs/`.
 
 ```bash
 npm install      # один раз
-npm run build    # -> dist/
+npm run build    # -> docs/
 ```
 
-`dist/` — это то, что заливается на хостинг: `index.html`, `style.css`,
-`js/app.js`, `assets/`. Исходники в корне остаются читаемыми для правок.
+`docs/` — это то, что заливается на GitHub Pages (Settings → Pages →
+main /docs): `index.html`, `style.css`, `js/app.js`, `assets/`. Исходники
+в корне остаются читаемыми для правок.
 
 Что делает обфускатор (`javascript-obfuscator`):
 

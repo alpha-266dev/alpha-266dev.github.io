@@ -1,7 +1,8 @@
 /* =========================================================
    ALPHA SHOP 266DEV build
-   index.html + style.css + js/app.js  ->  dist/
+   index.html + style.css + js/app.js  ->  docs/
    HTML/CSS минифицируются, JS обфусцируется.
+   docs/ — готовая сборка для GitHub Pages.
    ========================================================= */
 
 const path = require("path");
@@ -11,7 +12,7 @@ const CleanCSS = require("clean-css");
 const JavaScriptObfuscator = require("javascript-obfuscator");
 
 const root = __dirname;
-const dist = path.join(root, "dist");
+const outDir = path.join(root, "docs");
 
 const OBFUSCATOR_OPTIONS = {
   compact: true,
@@ -43,8 +44,8 @@ const OBFUSCATOR_OPTIONS = {
 };
 
 async function build() {
-  await fs.remove(dist);
-  await fs.ensureDir(dist);
+  await fs.remove(outDir);
+  await fs.ensureDir(outDir);
 
   const version = Date.now().toString(36);
 
@@ -64,27 +65,32 @@ async function build() {
     minifyJS: false,
   });
 
-  await fs.writeFile(path.join(dist, "index.html"), htmlOut);
+  await fs.writeFile(path.join(outDir, "index.html"), htmlOut);
 
   const css = await fs.readFile(path.join(root, "style.css"), "utf8");
   const cssResult = new CleanCSS({ level: 2 }).minify(css);
   if (cssResult.errors.length) {
     throw new Error(`CSS minify failed: ${cssResult.errors.join("; ")}`);
   }
-  await fs.writeFile(path.join(dist, "style.css"), cssResult.styles);
+  await fs.writeFile(path.join(outDir, "style.css"), cssResult.styles);
 
   const js = await fs.readFile(path.join(root, "js", "app.js"), "utf8");
   const jsOut = JavaScriptObfuscator.obfuscate(js, OBFUSCATOR_OPTIONS).getObfuscatedCode();
-  await fs.ensureDir(path.join(dist, "js"));
-  await fs.writeFile(path.join(dist, "js", "app.js"), jsOut);
+  await fs.ensureDir(path.join(outDir, "js"));
+  await fs.writeFile(path.join(outDir, "js", "app.js"), jsOut);
 
-  await fs.copy(path.join(root, "assets"), path.join(dist, "assets"));
+  await fs.copy(path.join(root, "assets"), path.join(outDir, "assets"));
+
+  const cname = path.join(root, "CNAME");
+  if (await fs.pathExists(cname)) {
+    await fs.copy(cname, path.join(outDir, "CNAME"));
+  }
 
   const size = (p) => `${(fs.statSync(p).size / 1024).toFixed(1)} KB`;
   console.log("build complete");
-  console.log(`  dist/index.html  ${size(path.join(dist, "index.html"))}`);
-  console.log(`  dist/style.css   ${size(path.join(dist, "style.css"))}`);
-  console.log(`  dist/js/app.js   ${size(path.join(dist, "js", "app.js"))}`);
+  console.log(`  docs/index.html  ${size(path.join(outDir, "index.html"))}`);
+  console.log(`  docs/style.css   ${size(path.join(outDir, "style.css"))}`);
+  console.log(`  docs/js/app.js   ${size(path.join(outDir, "js", "app.js"))}`);
 }
 
 build().catch((error) => {
